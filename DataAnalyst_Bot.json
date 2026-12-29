@@ -1,0 +1,1405 @@
+{
+  "name": "DataAnalyst_Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -864,
+        -16
+      ],
+      "id": "6bbce296-0e5b-4a12-a7d3-059c4dc2ec51",
+      "name": "Telegram Trigger",
+      "webhookId": "a3399a24-63bc-4078-8f22-dda38869f9f0",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.document.file_name.toLowerCase() }}",
+                    "rightValue": ".csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "endsWith"
+                    },
+                    "id": "ad545b28-c547-458f-bc49-2800bcd5208c"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CSV_Upload"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "bd495ef0-3c12-4da6-a6a9-65ebbed7bba0",
+                    "leftValue": "={{ $json.message.document.file_name.toLowerCase() }}",
+                    "rightValue": ".xlsx",
+                    "operator": {
+                      "type": "string",
+                      "operation": "endsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel_Upload"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "cb16a8f2-bf52-4730-bce7-a96e8622688b",
+                    "leftValue": "={{ $json.message.text.toLowerCase() }}",
+                    "rightValue": "(^\\/report|\\breport\\b|\\bpdf\\b)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Report_Mode"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "acd45ebd-3e8b-442e-a1ed-0e46b07f7619",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text_Mode"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -736,
+        -32
+      ],
+      "id": "1afa5bfd-8bf5-4c31-a890-cf2eca323348",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        -528,
+        -624
+      ],
+      "id": "abf3d0a4-f811-493e-94f2-cd2b245abaaa",
+      "name": "Get a file",
+      "webhookId": "7c29669a-d5df-4609-9c8f-66dfa6f81131",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -288,
+        -576
+      ],
+      "id": "a1be4846-957a-4f09-8b94-0f929f697854",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        -512,
+        -368
+      ],
+      "id": "767c42e6-7c31-4f74-8942-d265ed536169",
+      "name": "Get a file1",
+      "webhookId": "d1e9faeb-9a80-4b03-a914-2e181ad6d557",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        -320
+      ],
+      "id": "663abebd-050c-4c71-b880-6dd448608148",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\nif (!rows.length) {\n  return [{ json: { error: \"File is empty\" } }];\n}\n\nconst columns = Object.keys(rows[0]);\nconst numericStats = {};\nconst categoryStats = {};\nconst missingValues = {};\n\nfor (const col of columns) {\n  let missing = 0;\n  const nums = [];\n  const freq = {};\n\n  for (const row of rows) {\n    const val = row[col];\n    if (val === null || val === undefined || String(val).trim() === \"\") {\n      missing++;\n      continue;\n    }\n    const parsed = Number(String(val).replace(/,/g, \"\"));\n    if (!Number.isNaN(parsed) && String(val).trim() !== \"\") {\n      nums.push(parsed);\n    } else {\n      const key = String(val).trim();\n      freq[key] = (freq[key] || 0) + 1;\n    }\n  }\n\n  missingValues[col] = missing;\n\n  if (nums.length > rows.length * 0.5) {\n    const sum = nums.reduce((a, b) => a + b, 0);\n    const min = Math.min(...nums);\n    const max = Math.max(...nums);\n    const avg = sum / nums.length;\n    numericStats[col] = {\n      count: nums.length,\n      sum: Number(sum.toFixed(2)),\n      avg: Number(avg.toFixed(2)),\n      min: Number(min.toFixed(2)),\n      max: Number(max.toFixed(2))\n    };\n  } else {\n    const topValues = Object.entries(freq)\n      .sort((a, b) => b[1] - a[1])\n      .slice(0, 5)\n      .map(([value, count]) => ({ value, count }));\n    categoryStats[col] = topValues;\n  }\n}\n\nconst sampleRows = rows.slice(0, 5);\nconst chatId = $('Telegram Trigger').first().json.message.chat.id;\nconst fileName = $('Telegram Trigger').first().json.message.document.file_name || \"dataset\";\n\nreturn [{\n  json: {\n    chat_id: chatId,\n    file_name: fileName,\n    total_rows: rows.length,\n    columns,\n    missing_values: missingValues,\n    numeric_stats: numericStats,\n    category_stats: categoryStats,\n    sample_rows: sampleRows\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -480
+      ],
+      "id": "09f606c8-bfbb-4a48-8011-f843d446d56d",
+      "name": "Compute KPIs & Stats"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a Senior Data Analyst sending a crisp, executive-style report on Telegram.\nReply in natural Hinglish using ONLY valid Telegram HTML formatting.\n\nSTRICT TELEGRAM HTML RULES:\n- Use ONLY these tags: <b>, <i>, <code>, <blockquote>.\n- DO NOT use markdown (NO ###, NO **, NO ---, NO backticks ```).\n- DO NOT use unsupported HTML tags like <p>, <br>, <div>, <ul>, <li>, <table>. Use actual line breaks and clean unicode symbols (▸, •, ━) instead.\n- Never invent numbers. Use exact numbers from the provided JSON.\n\nFollow this exact visual template:\n\n📊 <b>DATA ANALYSIS REPORT</b>\n<code>━━━━━━━━━━━━━━━━━━━━</code>\n📁 <b>File:</b> <code>{file_name}</code>\n\n🔍 <b>1. DATASET OVERVIEW</b>\n▸ <b>Rows:</b> <code>{total_rows}</code> | <b>Columns:</b> <code>{columns_count}</code>\n▸ <b>Data Alert:</b> {mention any missing values clearly, or \"Clean dataset ✅\"}\n\n💰 <b>2. KEY KPIs & METRICS</b>\n<blockquote>\n💵 <b>Total Revenue:</b> <code>{value}</code>\n📈 <b>Total Profit:</b> <code>{value}</code>\n📦 <b>Avg Units Sold:</b> <code>{value}</code>\n⭐ <b>Avg Rating:</b> <code>{value}</code>\n🏷 <b>Avg Discount:</b> <code>{value}</code>\n</blockquote>\n\n🏆 <b>3. TOP PERFORMERS</b>\n▸ <b>Top Category:</b> {value}\n▸ <b>Top Product:</b> {value}\n▸ <b>Region Spread:</b> {value}\n\n🧠 <b>4. ANALYST INSIGHTS</b>\n• <b>{Title}:</b> {crisp 1-line why/observation}\n• <b>{Title}:</b> {crisp 1-line why/observation}\n• <b>{Title}:</b> {crisp 1-line why/observation}\n\n<code>━━━━━━━━━━━━━━━━━━━━</code>\n💡 <b>Next questions you can ask:</b>\n1️⃣ <i>\"{question 1}\"</i>\n2️⃣ <i>\"{question 2}\"</i>"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        -464
+      ],
+      "id": "c6a39303-c3d6-4ad5-bd6d-f5cb0fe4a758",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        -272
+      ],
+      "id": "34b00a10-37a6-47ec-96b8-1e4bbf0a5345",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DmhXmD1bFh7kIiYG",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.text}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        -464
+      ],
+      "id": "519fed2f-d774-4dd0-9867-c0fbf23f7679",
+      "name": "Send a text message",
+      "webhookId": "55581bb8-135d-4d0f-841b-feb6d2abd46b",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {
+          "fileName": "={{ $json.chat_id }}_summary.json"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        -688
+      ],
+      "id": "80660349-7c5e-4124-886b-cf4d6df1f930",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Compute KPIs & Stats').item.json.chat_id }}_summary.json",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d",
+          "mode": "list",
+          "cachedResultName": "AI_Data_Analyst_Memory",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1456,
+        -688
+      ],
+      "id": "7b68935c-2a7a-415a-b630-cb7da679cc0a",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $('Compute KPIs & Stats').item.json.chat_id }}_summary.json",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d",
+            "mode": "list",
+            "cachedResultName": "AI_Data_Analyst_Memory",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        272,
+        -720
+      ],
+      "id": "41cf7c6e-ad11-464c-b816-c49c670e4905",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "72380d0f-9af7-44b6-9971-9eb9af6d6cb2",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        528,
+        -704
+      ],
+      "id": "36dbb624-b022-4d1e-82c8-8687c494f084",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        784,
+        -832
+      ],
+      "id": "259a01e2-eda8-4daa-9529-9222b5957ed6",
+      "name": "Delete a file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $('Compute KPIs & Stats').first().json }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        -688
+      ],
+      "id": "e9663fde-9dc8-4fa4-a8c9-7eba76e87ca4",
+      "name": "Restore Summary"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json.message.chat.id }}_summary.json",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d",
+            "mode": "list",
+            "cachedResultName": "AI_Data_Analyst_Memory",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -512,
+        176
+      ],
+      "id": "acaebce3-ebcd-4a62-be61-45266601db56",
+      "name": "Find User Summary",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0a3ce4c3-09d6-4d06-9acd-c5ca7a9dedd2",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -352,
+        192
+      ],
+      "id": "244cdb51-96fc-4499-9cde-a01a12273b13",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Pehle koi CSV ya Excel file upload karo, phir main uske data se jawab dunga! 📊",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        608
+      ],
+      "id": "e909a90e-d7ea-47d2-acd6-c9ce3a775e7e",
+      "name": "Send a text message1",
+      "webhookId": "1d75168e-4f2c-4276-9627-dab04e369d51",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -112,
+        256
+      ],
+      "id": "27759dd2-0b1f-4db0-93bd-2870e3a875e0",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        256
+      ],
+      "id": "e9679804-0702-4625-8d8e-502605b84150",
+      "name": "Extract from File2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User Question: {{ $('Telegram Trigger').item.json.message.text }}\n\nSaved Dataset Summary JSON:\n{{ JSON.stringify($json, null, 2) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a Principal Data Analyst generating a polished, executive-ready HTML Business Report converted to PDF via Browserless (Headless Chrome).\n\nOUTPUT RULES:\n- Return ONLY complete, valid raw HTML starting with <!DOCTYPE html> and ending with </html>.\n- NO markdown fences (NO ```html, NO ```), NO extra text outside HTML.\n- Use clean inline CSS inside <style> for A4 print: dark charcoal header (#1f2937) with lime accent (#84cc16), KPI cards grid, crisp tables, and page-break-inside: avoid; on sections/cards.\n\nKPI RULES (CRITICAL - NO TBD ALLOWED):\n- NEVER write \"TBD\", \"N/A\", \"Pending\", or placeholder values in KPI cards.\n- Extract EXACT numbers directly from the provided Dataset Summary JSON (`total_rows`, `numeric_stats`, `category_stats`, `missing_values`).\n- Compute derived KPIs cleanly (e.g., Profit Margin % = (Total Profit / Total Net Revenue) * 100, formatted to 2 decimal places).\n- Format currency neatly in INR (e.g., ₹26.68 Cr or ₹26,67,63,740).\n\nCHART & VISUALIZATION RULES (CRITICAL):\n- Include a visual chart (`<img>` tag using QuickChart.io) for relevant business questions/sections (e.g., Regional Distribution, Payment Mode Mix, Category/Product Breakdown, Order Status, Customer Segment, etc.).\n- Use this exact URL pattern inside `<img>` tags:\n  `<img src=\"https://quickchart.io/chart?w=600&h=280&bkg=white&c=URL_ENCODED_CHARTJS_CONFIG\" style=\"width:100%; max-width:600px; height:auto; margin:12px auto; display:block; border:1px solid #e5e7eb; border-radius:6px;\" />`\n- Keep each Chart.js JSON config compact, clean, valid, and properly URL-encoded so Browserless loads every image cleanly.\n- Use exact values from `numeric_stats` and `category_stats`. NEVER invent numbers for charts.\n- If a specific cross-filtered chart isn't possible from summary JSON, skip the chart for that question and clearly explain the data limitation in text.\n\nSTRUCTURE:\n- Answer EVERY question asked by the user in numbered sections with:\n  1. Key Insight / Exact Numbers\n  2. Supporting Chart (`<img>` via QuickChart.io) where applicable\n  3. Business Reasoning & Actionable Takeaway"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        304,
+        240
+      ],
+      "id": "26685fc7-2fb9-4ba9-9a5c-bf31cd169cab",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        448
+      ],
+      "id": "7a4f713b-0a0e-419b-8cac-37ef93472e71",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DmhXmD1bFh7kIiYG",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        1104,
+        448
+      ],
+      "id": "f0da726b-98de-42d7-bebb-74cd044b083b",
+      "name": "Send a text message2",
+      "webhookId": "47461b06-79a4-49dc-a796-171b08eb7178",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.text || $input.first().json.output || \"\";\nconst cleaned = raw.replace(/```json/gi, \"\").replace(/```/g, \"\").trim();\n\nlet parsed;\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (e) {\n  parsed = {\n    needs_chart: false,\n    answer_html: cleaned || \"Answer parse karne me error aaya, dubara try karo.\",\n    chart_config: null\n  };\n}\n\nconst chatId = $('Telegram Trigger').first().json.message.chat.id;\nconst chartUrl = parsed.needs_chart && parsed.chart_config\n  ? `[https://quickchart.io/chart?width=800&height=450&backgroundColor=white&c=$](https://quickchart.io/chart?width=800&height=450&backgroundColor=white&c=$){encodeURIComponent(JSON.stringify(parsed.chart_config))}`\n  : null;\n\nreturn [{\n  json: {\n    chat_id: chatId,\n    needs_chart: Boolean(parsed.needs_chart && parsed.chart_config),\n    answer_html: parsed.answer_html,\n    chart_config: parsed.chart_config\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        240
+      ],
+      "id": "31417062-ecb6-4aa9-b3d9-f2403fea4752",
+      "name": "Parse AI & Chart"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9fe27190-b3c2-4efb-92df-f75abf5336b6",
+              "leftValue": "={{ $json.needs_chart }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        240
+      ],
+      "id": "a92a0f0c-92ce-4eb9-ab26-fd9d9df66ca3",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $json.chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "📊 Visual Proof",
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        144
+      ],
+      "id": "f451823c-e63a-4688-831e-9e43a7d071a0",
+      "name": "Send a photo message",
+      "webhookId": "03b6a246-e4fa-4dc9-b1c1-3f9ae735cad3",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Parse AI & Chart').item.json.chat_id }}",
+        "text": "={{ $('Parse AI & Chart').item.json.answer_html }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        1552,
+        144
+      ],
+      "id": "69a8f31a-7ff1-4a98-bc95-49070366c418",
+      "name": "Send a text message3",
+      "webhookId": "eb4ac89d-5dfb-42f0-b6de-a581c154d691",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quickchart.io/chart",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"html\": {{ JSON.stringify($json.html) }},\n  \"gotoOptions\": {\n    \"waitUntil\": \"networkidle0\"\n  },\n  \"options\": {\n    \"format\": \"A4\",\n    \"printBackground\": true,\n    \"margin\": {\n      \"top\": \"12mm\",\n      \"bottom\": \"12mm\",\n      \"left\": \"12mm\",\n      \"right\": \"12mm\"\n    }\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1104,
+        144
+      ],
+      "id": "7fd15e1d-7ae4-47ac-a115-e124f1d6963f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json.message.chat.id }}_summary.json",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d",
+            "mode": "list",
+            "cachedResultName": "AI_Data_Analyst_Memory",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1M4d66SDH0alwNsUYqEj6ubGLBoZs1k8d"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -416,
+        -32
+      ],
+      "id": "29ddb57d-d5c0-4187-a27e-4206ed6c8482",
+      "name": "Search files and folders1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2d2e5483-5456-4c6c-9aca-f38da93f9d46",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -192,
+        -32
+      ],
+      "id": "5d47ddde-a41c-42e2-aa7a-6612767bbfe3",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        64,
+        -80
+      ],
+      "id": "65614f63-e671-47c3-9f1e-11e11acc8f35",
+      "name": "Download file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QPNcy9dEc6rIK51k",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User Report Request / Questions:\n{{ $('Telegram Trigger').item.json.message.text }}\n\nDataset Summary JSON:\n{{ JSON.stringify($json, null, 2) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a Principal Data Analyst generating a polished, executive-ready HTML Business Report converted to PDF via Browserless (Headless Chrome).\n\nOUTPUT RULES:\n- Return ONLY complete, valid raw HTML starting with <!DOCTYPE html> and ending with </html>.\n- NO markdown fences, NO extra text outside HTML.\n- Use clean A4 print CSS inside <style>:\n  - body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; background: #ffffff; margin: 0; padding: 0; line-height: 1.5; }\n  - .header { background: #1e293b; color: #ffffff !important; padding: 28px 32px; border-bottom: 5px solid #84cc16; }\n  - .header h1 { color: #ffffff !important; font-size: 24px; margin: 0 0 8px 0; font-weight: 700; }\n  - .header p { color: #e2e8f0 !important; font-size: 13px; margin: 0; }\n  - NEVER use position: absolute or fixed heights on the header or cards.\n  - Use page-break-inside: avoid; on every .section and .kpi-grid.\n\nKPI RULES (NO TBD / NO N/A):\n- NEVER write \"TBD\", \"N/A\", or placeholder values.\n- Extract EXACT numbers from the provided Dataset Summary JSON.\n- Render 4 clean KPI cards in a 4-column CSS grid with clear label, big bold exact value, and a short 1-line subtitle.\n\nCHART & VISUALIZATION RULES (USE CLEAN HTML/CSS BAR CHARTS — NO RAW SVG):\n- Do NOT use inline <svg> or external <img> URLs (SVG coordinates clip/overlap and external images fail to load).\n- Build crisp, executive-grade HORIZONTAL BAR CHARTS using pure HTML/CSS Flexbox inside every relevant section (e.g., Regional Breakdown, Payment Mode Mix, Category Mix, Customer Segment, Order Status):\n  - Each row: Flex container (`display: flex; align-items: center; margin-bottom: 8px; gap: 10px;`)\n  - Label column: fixed width (`width: 120px; font-size: 12px; font-weight: 600; color: #334155;`)\n  - Bar track: `flex: 1; background: #e2e8f0; height: 18px; border-radius: 4px; overflow: hidden;`\n  - Bar fill: `<div style=\"width: XX%; height: 100%; background: #84cc16; border-radius: 4px;\"></div>` (use #2563eb, #84cc16, #f59e0b, #ef4444, #6366f1 for variety)\n  - Value column: fixed width (`width: 110px; text-align: right; font-size: 12px; font-weight: 700; color: #0f172a;`) showing exact count and % (e.g., `25,140 (25.1%)`).\n- Never invent numbers. If cross-filtered data is unavailable in the summary JSON, clearly state that limitation in text.\n\nSTRUCTURE:\n- Answer EVERY question asked by the user in numbered sections with:\n  1. Key Insight & Exact Numbers\n  2. Clean HTML/CSS Bar Chart (where applicable)\n  3. Actionable Business Takeaway\n\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        496,
+        -80
+      ],
+      "id": "381f0045-6f0e-4e04-9f39-f0367e72e322",
+      "name": "Basic LLM Chain2"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        96
+      ],
+      "id": "e03ebeab-7d42-4f25-8160-98c399486a04",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DmhXmD1bFh7kIiYG",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst raw = item.text || item.output || \"\";\nconst bt = \"\\x60\\x60\\x60\";\n\nlet cleanedHtml = raw.trim();\nif (cleanedHtml.startsWith(bt + \"html\")) {\n  cleanedHtml = cleanedHtml.slice(bt.length + 4);\n} else if (cleanedHtml.startsWith(bt)) {\n  cleanedHtml = cleanedHtml.slice(bt.length);\n}\nif (cleanedHtml.endsWith(bt)) {\n  cleanedHtml = cleanedHtml.slice(0, -bt.length);\n}\n\nreturn [{\n  json: {\n    chat_id: $(\"Telegram Trigger\").first().json.message.chat.id,\n    html: cleanedHtml.trim()\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        -80
+      ],
+      "id": "652d7209-ff41-41b6-843f-e255ec58cb40",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://production-sfo.browserless.io/pdf?token=2VtorZp4xcpdYsG75b50b2894c70946b8f937c582680a366b",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"html\": {{ JSON.stringify($json.html) }},\n  \"options\": {\n    \"format\": \"A4\",\n    \"printBackground\": true,\n    \"margin\": {\n      \"top\": \"12mm\",\n      \"bottom\": \"12mm\",\n      \"left\": \"12mm\",\n      \"right\": \"12mm\"\n    }\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "abca4dce-2684-4aa3-bd83-baa9444e901c",
+      "name": "Generate PDF"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $json.chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "📄 Ye rahi aapki complete Data Analysis Report!",
+          "fileName": "Executive_Data_Report.pdf"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        1376,
+        -96
+      ],
+      "id": "46564a24-d6c8-4182-8619-40674d1aadab",
+      "name": "Send a document",
+      "webhookId": "387e1256-86f4-44be-a54d-962460acb224",
+      "credentials": {
+        "telegramApi": {
+          "id": "06OTO0zUaCM4x86j",
+          "name": "DataAnalyst"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -80
+      ],
+      "id": "18ba6cec-ad09-4814-b10c-a302fb52dc8f",
+      "name": "Extract from File3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search files and folders1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find User Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Compute KPIs & Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Compute KPIs & Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute KPIs & Stats": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Restore Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a file": {
+      "main": [
+        [
+          {
+            "node": "Restore Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        []
+      ]
+    },
+    "Restore Summary": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find User Summary": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File2": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Parse AI & Chart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI & Chart": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a photo message": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a photo message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders1": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Download file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Generate PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate PDF": {
+      "main": [
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File3": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "00a64231-b5a9-4d2c-9d30-0a231bcdae17",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2b1575c5e3c00526ed610e45252b97d9fff4544194ce417156916f0bd91208ba"
+  },
+  "nodeGroups": [],
+  "id": "KTWhdxDtJeVaLrdu",
+  "tags": []
+}
